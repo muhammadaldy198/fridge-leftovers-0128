@@ -1,10 +1,10 @@
 from pathlib import Path
 
-# A grandma text: sweet on the surface, guilt with a deadline
-# underneath, signed like a letter.
+# A grandma text: she has escalated your absence to the church
+# ladies, who now pray for you by name, out loud, every Wednesday.
 LINE = (
-    "Dear, I put your photo on the fridge so the leftovers "
-    "know who they're waiting for. Come eat. Love, Grandma"
+    "I told the church ladies you're 'very busy' so now they pray "
+    "for you by name, out loud, every Wednesday. Love, Grandma"
 )
 
 
@@ -13,7 +13,9 @@ def main() -> None:
         raise ValueError("line must be 1 to 120 characters")
     if LINE != LINE.strip() or "\n" in LINE or "\t" in LINE:
         raise ValueError("line must be one trimmed line")
-    if "Grandma" not in LINE:
+    if "church ladies" not in LINE or "Wednesday" not in LINE:
+        raise ValueError("the Wednesday escalation is the joke")
+    if not LINE.endswith("Love, Grandma"):
         raise ValueError("grandma signs her texts")
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
